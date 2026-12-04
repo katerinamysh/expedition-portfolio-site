@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Balise de course d'orientation : carré coupé en diagonale blanc / orange, cerclé du violet du parcours -->
+  <rect x="2" y="2" width="60" height="60" rx="10" fill="#a3217f"/>
+  <rect x="13" y="13" width="38" height="38" fill="#ffffff"/>
+  <path d="M51 13 V51 H13 Z" fill="#f26b21"/>
+  <rect x="13" y="13" width="38" height="38" fill="none" stroke="#1b1814" stroke-width="3"/>
+</svg>
