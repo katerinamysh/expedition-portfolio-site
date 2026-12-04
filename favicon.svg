@@ -1,7 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- Balise de course d'orientation : carré coupé en diagonale blanc / orange, cerclé du violet du parcours -->
-  <rect x="2" y="2" width="60" height="60" rx="10" fill="#a3217f"/>
-  <rect x="13" y="13" width="38" height="38" fill="#ffffff"/>
-  <path d="M51 13 V51 H13 Z" fill="#f26b21"/>
-  <rect x="13" y="13" width="38" height="38" fill="none" stroke="#1b1814" stroke-width="3"/>
+  <!-- « EXP » en Anybody Black, lettres converties en tracés pour s'afficher sans la police -->
+  <rect x="1" y="1" width="62" height="62" rx="10" fill="#ffffff" stroke="#1b1814" stroke-width="2"/>
+  <path fill="#1b1814" transform="translate(4.10 38.23) scale(0.01368)" d="M66 0H1134V-308H523V-532H1083V-825H523V-1042H1134V-1350H66Z M1185 0H1709L1937 -477L2164 0H2687L2274 -668L2674 -1350H2151L1937 -861L1722 -1350H1198L1596 -668Z M2735 0H3192V-331H3573Q3851 -331 3932.5 -480.0Q4014 -629 4014 -842Q4014 -1053 3933.0 -1201.5Q3852 -1350 3573 -1350H2735ZM3192 -639V-1042H3436Q3502 -1042 3531.5 -1002.0Q3561 -962 3561 -841Q3561 -719 3532.0 -679.0Q3503 -639 3436 -639Z"/>
+  <rect x="5" y="43.2" width="54" height="4" fill="#a3217f"/>
 </svg>
