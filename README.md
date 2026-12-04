@@ -1,4 +1,4 @@
-# Orée Expéditions — site fictif
+# Expéditions Vercors — site fictif
 
 Site vitrine fictif pour un accompagnateur en montagne dans le Vercors, réalisé pour mon portfolio.
 
