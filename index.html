@@ -784,7 +784,7 @@ function initMap(){
     onAdd(){
       this.div=document.createElement("div");this.div.style.position="absolute";
       this.items=[{p:START,html:'<div class="gm-start" title="Départ : '+START.name+'"></div>'},
-        ...EXPS.map((e,i)=>({p:e,html:`<a class="gm-ctrl ${i===EXPS.length-1?"fin":""} ${i===1?"left":""}" href="#expeditions" data-goto="${e.id}" aria-label="Poste ${i+1} : ${e.title}"><span>${i+1} · ${e.title}</span></a>`}))];
+        ...EXPS.map((e,i)=>({p:e,html:`<a class="gm-ctrl ${i===EXPS.length-1?"fin":""} ${i<=1?"left":""}" href="#expeditions" data-goto="${e.id}" aria-label="Poste ${i+1} : ${e.title}"><span>${i+1} · ${e.title}</span></a>`}))];
       this.div.innerHTML=this.items.map(it=>it.html).join("");
       this.getPanes().overlayMouseTarget.appendChild(this.div);
       [...this.div.children].forEach(c=>google.maps.OverlayView.preventMapHitsAndPreventGestures?.(c));
