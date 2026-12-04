@@ -180,6 +180,8 @@ section.block{padding-block:80px}
 .exp .halftone{grid-area:photo;align-self:stretch;min-height:260px}
 .exp-frames{grid-area:frames;display:grid;gap:18px;align-content:start}
 .exp-end{grid-area:end;display:grid;gap:18px}
+/* Grand écran : la photo reprend toute la hauteur de la fiche (du titre au prix) */
+@media (min-width:1100px){.exp{grid-template-areas:"photo head" "photo frames" "photo end"}}
 .exp-top{display:flex;gap:16px;align-items:flex-start}
 .num{flex:none;width:56px;height:56px;border:3px solid var(--over);border-radius:50%;display:grid;place-items:center;font-family:var(--wide);font-weight:900;font-size:1.3rem;color:var(--over)}
 .exp h2{font-stretch:125%;font-weight:800;font-size:clamp(1.6rem,3vw,2.3rem)}
