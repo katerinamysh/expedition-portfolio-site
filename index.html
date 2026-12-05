@@ -191,10 +191,11 @@ section.block{padding-block:80px}
 .exp-end{grid-area:end;display:grid;gap:18px}
 /* Grand écran : la photo reprend toute la hauteur de la fiche (du titre au prix) */
 @media (min-width:1100px){.exp{grid-template-areas:"photo head" "photo frames" "photo end"}}
-.exp-top{display:flex;gap:16px;align-items:flex-start}
-.num{flex:none;width:56px;height:56px;border:3px solid var(--over);border-radius:50%;display:grid;place-items:center;font-family:var(--wide);font-weight:900;font-size:1.3rem;color:var(--over)}
-.exp h2{font-stretch:125%;font-weight:800;font-size:clamp(1.3rem,2.3vw,1.75rem)}
-.exp .where{font-family:var(--code);font-size:.7rem;color:var(--muted);margin-top:8px}
+/* Le cercle prend exactement la hauteur du titre (1 ou 2 lignes) ; le chiffre suit la taille du titre */
+.exp-top{display:flex;gap:16px;align-items:stretch;font-size:clamp(1.235rem,2.185vw,1.6625rem)}
+.num{flex:none;align-self:stretch;aspect-ratio:1;height:auto;min-width:0;border:2px solid var(--over);border-radius:50%;display:grid;place-items:center;font-family:var(--wide);font-weight:900;font-size:.8em;line-height:1;color:var(--over)}
+.exp h2{font-stretch:125%;font-weight:800;font-size:1em}
+.exp .where{font-family:var(--code);font-size:.7rem;color:var(--muted);margin-top:-8px}
 .exp-head > p{color:var(--muted);max-width:60ch}
 @media (max-width:820px){.exp{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "photo" "frames" "end";row-gap:22px}.exp .halftone{aspect-ratio:16/10;min-height:0}}
 
@@ -222,7 +223,7 @@ table.sheet{border-collapse:collapse;width:100%;min-width:0;font-size:.88rem}
 .season span:last-child{border-right:0}
 .season span.on{background:var(--veg);color:var(--ink);font-weight:600}
 .exp-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
-.price{font-family:var(--wide);font-stretch:130%;font-weight:850;font-size:1.7rem}
+.price{font-family:var(--wide);font-stretch:130%;font-weight:850;font-size:1.615rem}
 .price small{font-family:var(--text);font-stretch:100%;font-weight:400;font-size:.82rem;color:var(--muted)}
 
 /* Contact */
@@ -342,7 +343,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   <section class="block">
     <div class="wrap">
       <div class="guide">
-        <figure class="halftone" data-photo="guide"><canvas data-scene="portrait" data-ink="#2b3a2e" data-mark="0" aria-label="Le guide au bord des falaises"></canvas><figcaption>Mont Aiguille depuis Chichilianne</figcaption></figure>
+        <figure class="halftone" data-photo="guide"><canvas data-scene="portrait" data-ink="#2b3a2e" data-mark="0" aria-label="Le guide au bord des falaises"></canvas></figure>
         <div class="txt">
           <span class="tag">Votre guide</span>
           <h2 class="bighead" style="font-size:clamp(1.62rem,3.24vw,2.34rem)">Julien Arnaud</h2>
@@ -383,7 +384,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
         <div><dt>E-mail</dt><dd><span id="mail">bonjour@expeditions-vercors.fr</span><button class="copy" data-copy="mail">Copier</button></dd></div>
         <div><dt>Téléphone</dt><dd><span id="tel">+33 6 42 18 07 59</span><button class="copy" data-copy="tel">Copier</button></dd></div>
         <div><dt>Rendez-vous habituel</dt><dd>Parking des Hauts-Plateaux, Corrençon-en-Vercors</dd></div>
-        <figure class="halftone contact-photo" data-photo="contact"><canvas data-scene="foret" data-ink="#24452c" data-mark="0" aria-label="Sous-bois brumeux"></canvas><figcaption>Le Vercors depuis Voreppe</figcaption></figure>
+        <figure class="halftone contact-photo" data-photo="contact"><canvas data-scene="foret" data-ink="#24452c" data-mark="0" aria-label="Sous-bois brumeux"></canvas></figure>
       </dl>
 
       <form class="card" id="contact-form" novalidate>
@@ -603,9 +604,9 @@ document.getElementById("posts").innerHTML=[EXPS[3],EXPS[2],EXPS[4]].map(e=>`
  </a>`).join("");
 document.getElementById("exp-list").innerHTML=EXPS.map((e,i)=>`
  <article class="exp" id="exp-${e.id}" data-type="${e.type}">
-  <figure class="halftone" data-photo="${e.id}"><canvas data-scene="${e.scene}" data-ink="${e.ink}" data-mark="${i+1}" aria-label="Paysage : ${e.place}"></canvas><figcaption>${e.place}</figcaption></figure>
+  <figure class="halftone" data-photo="${e.id}"><canvas data-scene="${e.scene}" data-ink="${e.ink}" data-mark="${i+1}" aria-label="Paysage : ${e.place}"></canvas></figure>
   <div class="exp-head">
-   <div class="exp-top"><span class="num" aria-hidden="true">${i+1}</span><div><h2>${e.title}</h2><p class="where">${e.place}</p></div></div>
+   <div class="exp-top"><span class="num" aria-hidden="true">${i+1}</span><h2>${e.title}</h2></div><p class="where">${e.place}</p>
    <p>${e.text}</p>
   </div>
   <div class="exp-frames">
