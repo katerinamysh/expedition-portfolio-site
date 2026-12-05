@@ -192,7 +192,10 @@ section.block{padding-block:80px}
 /* Grand écran : la photo reprend toute la hauteur de la fiche (du titre au prix) */
 @media (min-width:1100px){.exp{grid-template-areas:"photo head" "photo frames" "photo end"}}
 /* Le cercle prend exactement la hauteur du titre (1 ou 2 lignes) ; le chiffre suit la taille du titre */
-.exp-top{display:flex;gap:16px;align-items:center;font-size:clamp(1.235rem,2.185vw,1.6625rem)}
+/* Taille du titre calculée sur la largeur de sa colonne (et non de l'écran) : le titre le plus long tient sur une ligne
+   tant que la taille reste au-dessus de 1,1rem ; en dessous (mobile), il passe sur 2 lignes, sans aller-retour */
+.exp-head{container-type:inline-size}
+.exp-top{display:flex;gap:16px;align-items:center;font-size:clamp(1.1rem,calc((100cqi - 42px) / 24.5),1.6625rem)}
 /* Taille fixe = hauteur d'un titre sur une ligne + le lieu ; si le titre passe sur 2 lignes, le cercle reste identique et se centre */
 .num{flex:none;--d:calc(1em + 8px + .7rem * 1.6);width:var(--d);height:var(--d);border:3px solid var(--over);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--wide);font-weight:900;font-size:1em;line-height:1;color:var(--over);font-variant-numeric:tabular-nums}
 /* centrage optique du chiffre : on rogne l'interligne au-dessus des capitales et sous la ligne de base */
