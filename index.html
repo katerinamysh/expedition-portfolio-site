@@ -619,7 +619,7 @@ document.getElementById("exp-list").innerHTML=EXPS.map((e,i)=>`
     <tbody>
      <tr class="h"><td colspan="4">${e.title.toUpperCase()} · ${e.km} · ${e.dplus}</td></tr>
      ${e.stages.map((s,k)=>`<tr><td class="n">${k+1}</td><td>${s[1]}</td><td class="d">${s[3]}</td><td class="ar">${s[4]}</td></tr>`).join("")}
-     <tr class="fin"><td colspan="4">◎ Arrivée · groupe de ${e.group} personnes · matériel collectif fourni</td></tr>
+     <tr class="fin"><td colspan="4">◎ Groupe de ${e.group} personnes · matériel collectif fourni</td></tr>
     </tbody></table></div>
   </div>
   <div class="exp-end">
