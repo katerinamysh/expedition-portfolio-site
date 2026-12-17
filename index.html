@@ -98,7 +98,13 @@ nav.course .leg{width:22px;height:2px;background:var(--over);opacity:.5}
   .scalebar{bottom:auto;top:auto;display:none}
 }
 .map .terrain{position:absolute;inset:0}
-@media (max-width:760px){.map .terrain{position:relative;inset:auto;height:320px;flex:none}}
+/* Mobile : en arrivant sur le site, l'en-tête + la carte + le cadre d'intro remplissent exactement l'écran ;
+   la carte prend la hauteur restante et la suite n'apparaît qu'au défilement */
+@media (max-width:760px){
+  .map{height:calc(100vh - var(--hdr,64px));height:calc(100svh - var(--hdr,64px));min-height:460px}
+  .map .terrain{position:relative;inset:auto;height:auto;flex:1 1 auto;min-height:180px}
+  .cartouche{flex:none}
+}
 
 /* Boutons */
 .btns{display:flex;gap:10px;flex-wrap:wrap}
@@ -763,6 +769,9 @@ let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(drawVisible
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",drawVisible);
 new MutationObserver(drawVisible).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
 (document.fonts?document.fonts.ready:Promise.resolve()).then(drawVisible);
+/* Hauteur réelle de l'en-tête (avec le cadre fin), pour que le premier écran mobile tombe juste */
+function setHdr(){const hd=document.querySelector("header.site");document.documentElement.style.setProperty("--hdr",Math.ceil(hd.getBoundingClientRect().bottom+scrollY+parseFloat(getComputedStyle(document.body).paddingBottom))+"px")}
+setHdr();addEventListener("resize",setHdr);if("ResizeObserver" in window)new ResizeObserver(setHdr).observe(document.querySelector("header.site"));
 route();
 
 /* ================= Google Maps =================
