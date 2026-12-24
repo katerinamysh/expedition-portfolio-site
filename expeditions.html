@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Cinq parcours dans le Vercors, d'une journée à quatre jours : brame du cerf, canyon, raquettes, traversée des Hauts-Plateaux, Grand Veymont. Site fictif.">
+<title>Les parcours · Expéditions Vercors</title>
+<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
+<link rel="apple-touch-icon" href="favicon.svg?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,300..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Martian+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html"><b>EXPÉDITIONS</b><small>Vercors</small></a>
+    <nav class="course" aria-label="Navigation principale">
+      <a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 21.5 20h-19z"/></svg>Départ</a>
+      <i class="leg" aria-hidden="true"></i>
+      <a href="expeditions.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>Expéditions</a>
+      <i class="leg" aria-hidden="true"></i>
+      <a href="contact.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/></svg>Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- =================== EXPÉDITIONS =================== -->
+<div data-page="expeditions">
+  <div class="wrap page-head">
+    <span class="tag">5 parcours · saison 2027</span>
+    <h1>LES PARCOURS</h1>
+    <div class="filters" role="group" aria-label="Filtrer les parcours">
+      <label class="flt"><span>Durée</span><select id="flt-days" data-key="days"></select></label>
+      <label class="flt"><span>Distance</span><select id="flt-km" data-key="km"></select></label>
+      <label class="flt"><span>Niveau</span><select id="flt-level" data-key="level"></select></label>
+      <button class="flt-reset" type="button" id="flt-reset" disabled>Réinitialiser</button>
+    </div>
+  </div>
+  <div class="wrap"><div class="exp-list" id="exp-list"></div><p class="flt-empty" id="flt-empty" hidden>Aucun parcours ne correspond à ces critères. Essayez d'élargir un filtre ou écrivez au guide : il organise aussi des sorties sur mesure.</p></div>
+  <div style="height:80px"></div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2027 Expéditions Vercors · Corrençon-en-Vercors, Isère</span>
+    <span>Site fictif · concept et design : Katerina Myshkin</span>
+  </div>
+</footer>
+
+<script src="assets/main.js"></script>
+</body>
+</html>

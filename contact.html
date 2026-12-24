@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Écrire au guide, poser une question ou demander une date de départ. Site fictif, concept de Katerina Myshkin.">
+<title>Contact · Expéditions Vercors</title>
+<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
+<link rel="apple-touch-icon" href="favicon.svg?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,300..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Martian+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html"><b>EXPÉDITIONS</b><small>Vercors</small></a>
+    <nav class="course" aria-label="Navigation principale">
+      <a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 21.5 20h-19z"/></svg>Départ</a>
+      <i class="leg" aria-hidden="true"></i>
+      <a href="expeditions.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>Expéditions</a>
+      <i class="leg" aria-hidden="true"></i>
+      <a href="contact.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/></svg>Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- =================== ARRIVÉE (contact) =================== -->
+<div data-page="arrivee">
+  <div class="wrap page-head">
+        <h1>CONTACT</h1>
+    <p class="lead">Une question sur le niveau, le matériel ou une date ? Julien répond lui-même, en général sous 48 heures, sauf quand il est sur le terrain.</p>
+  </div>
+  <div class="wrap">
+    <div class="contact">
+      <dl class="info" style="margin:0">
+        <div><dt>E-mail</dt><dd><span id="mail">bonjour@expeditions-vercors.fr</span><button class="copy" data-copy="mail">Copier</button></dd></div>
+        <div><dt>Téléphone</dt><dd><span id="tel">+33 6 42 18 07 59</span><button class="copy" data-copy="tel">Copier</button></dd></div>
+        <div><dt>Rendez-vous habituel</dt><dd>Parking des Hauts-Plateaux, Corrençon-en-Vercors</dd></div>
+        <figure class="halftone contact-photo" data-photo="contact"><canvas data-scene="foret" data-ink="#24452c" data-mark="0" aria-label="Sous-bois brumeux"></canvas></figure>
+      </dl>
+
+      <form class="card" id="contact-form" novalidate>
+        <div class="card-head"><h2>CONTACT</h2><span class="code">Demande de réservation</span></div>
+        <div class="fields">
+          <div class="row2">
+            <label for="f-nom">Nom et prénom<input id="f-nom" name="nom" autocomplete="name"></label>
+            <label for="f-mail">E-mail<input id="f-mail" name="mail" type="email" autocomplete="email"></label>
+          </div>
+          <label for="f-exp">Parcours qui vous intéresse<select id="f-exp" name="exp"></select></label>
+          <div class="row2">
+            <label for="f-pers">Nombre de personnes<input id="f-pers" name="pers" type="number" min="1" max="8" value="2"></label>
+            <label for="f-date">Période souhaitée<input id="f-date" name="date" placeholder="ex. mars 2027"></label>
+          </div>
+          <label for="f-msg">Votre message <span class="hint">Niveau, régime alimentaire, questions sur le matériel…</span><textarea id="f-msg" name="msg"></textarea></label>
+        </div>
+        <div class="submit-row">
+          <p class="err" id="f-err" hidden>Indiquez votre nom et une adresse e-mail valide.</p>
+          <button class="btn btn-over" type="submit" style="margin-left:auto">Envoyer la demande</button>
+        </div>
+        <p class="ok" id="f-ok" hidden role="status"></p>
+      </form>
+    </div>
+
+    <div class="faq">
+      <details><summary>Faut-il avoir de l'expérience en bivouac ?</summary><p>Non. Le premier soir, on monte les tentes ensemble et Julien explique tout : le choix de l'emplacement, la gestion de l'eau et le couchage. Seul le niveau physique compte.</p></details>
+      <details><summary>Quel matériel est fourni ?</summary><p>Tentes, réchauds, vaisselle, raquettes, combinaisons et casques de canyon sont fournis. Vous apportez votre sac de couchage, votre matelas et vos vêtements. Une liste détaillée vous est envoyée trois semaines avant le départ.</p></details>
+      <details><summary>Peut-on bivouaquer partout sur les Hauts-Plateaux ?</summary><p>Non. Dans la réserve naturelle, le bivouac est autorisé pour une nuit, tente montée le soir et repliée le matin, et les feux sont interdits. Julien choisit les emplacements en respectant ces règles.</p></details>
+      <details><summary>Et si la météo tourne mal ?</summary><p>Chaque itinéraire a une variante de repli. Si les conditions deviennent dangereuses, le départ est reporté et vous choisissez entre une nouvelle date et un remboursement complet.</p></details>
+    </div>
+  </div>
+  <div style="height:80px"></div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2027 Expéditions Vercors · Corrençon-en-Vercors, Isère</span>
+    <span>Site fictif · concept et design : Katerina Myshkin</span>
+  </div>
+</footer>
+
+<script src="assets/main.js"></script>
+</body>
+</html>
