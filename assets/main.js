@@ -383,7 +383,6 @@ function initMap(){
 }
 /* La carte Google ne se charge qu'après l'accord du visiteur : avant, aucune donnée ne part chez Google.
    En attendant, un croquis du parcours dessiné sur place, sans service extérieur. */
-const MAP_OK="exp-carte-google";
 function loadGoogle(){
   const el=document.getElementById("gmap");
   const s=document.createElement("script");
@@ -391,33 +390,6 @@ function loadGoogle(){
   s.async=true;s.onerror=()=>{el.innerHTML='<p class="key-msg">La carte Google n\'a pas pu se charger. Vérifie ta connexion et la clé GOOGLE_MAPS_KEY.</p>'};
   window.initMap=initMap;document.head.appendChild(s);
 }
-function sketch(){
-  const pts=[START,...EXPS],W=1000,H=600,pad=90;
-  const la=pts.map(p=>p.lat),lo=pts.map(p=>p.lon),k=Math.cos(45*Math.PI/180);
-  const x0=Math.min(...lo),x1=Math.max(...lo),y0=Math.min(...la),y1=Math.max(...la);
-  const sc=Math.min((W-2*pad)/((x1-x0)*k||1),(H-2*pad)/((y1-y0)||1));
-  const ox=(W-(x1-x0)*k*sc)/2,oy=(H-(y1-y0)*sc)/2;
-  const P=p=>[ox+(p.lon-x0)*k*sc,oy+(y1-p.lat)*sc];
-  const line=pts.map(p=>P(p).map(v=>v.toFixed(1)).join(",")).join(" ");
-  const rings=[0,1,2,3,4,5].map(i=>`<ellipse cx="${W*.52}" cy="${H*.5}" rx="${180+i*90}" ry="${110+i*58}" />`).join("");
-  const posts=EXPS.map((e,i)=>{const [x,y]=P(e);return `<circle cx="${x}" cy="${y}" r="14"/><text x="${x}" y="${y+5}">${i+1}</text>`}).join("");
-  const [sx,sy]=P(START);
-  return `<svg class="gm-sketch" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <g class="rings">${rings}</g><polyline points="${line}"/><path class="st" d="M${sx-13} ${sy+11}L${sx} ${sy-13}L${sx+13} ${sy+11}Z"/><g class="posts">${posts}</g></svg>`;
-}
-(function mapConsent(){
-  const el=document.getElementById("gmap");
-  if(!el)return;
-  let ok=false;try{ok=localStorage.getItem(MAP_OK)==="1"}catch(e){}
-  if(ok){loadGoogle();return}
-  el.innerHTML=sketch()+`<div class="gm-consent">
-    <p class="gm-c-t">Carte interactive des parcours</p>
-    <p class="gm-c-p">La carte est fournie par Google Maps. En l'affichant, votre adresse IP est transmise à Google.</p>
-    <button type="button" class="btn btn-over" id="gm-show">Afficher la carte</button>
-    <label class="gm-c-k"><input type="checkbox" id="gm-keep"> Toujours afficher sur ce site</label>
-  </div>`;
-  document.getElementById("gm-show").addEventListener("click",()=>{
-    if(document.getElementById("gm-keep").checked){try{localStorage.setItem(MAP_OK,"1")}catch(e){}}
-    el.innerHTML='<p class="key-msg">Chargement de la carte…</p>';loadGoogle();
-  });
-})();
+/* Carte affichée directement, sans demande d'accord (site fictif de portfolio).
+   Pour un vrai client en Europe, remettre une demande d'accord avant de charger Google Maps (RGPD). */
+if(document.getElementById("gmap"))loadGoogle();
